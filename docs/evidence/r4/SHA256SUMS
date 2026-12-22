@@ -1,0 +1,4 @@
+bc7a2f8dd97b86058f8ffb108ec6abcbf6474d161eb1247784179e69ed7f3ad1  artifacts/0.4.0/QueenBee-osx-arm64-dev.dmg
+f2012bc81a52110beac786ef2a32894b2921691f0fee59a037e64d56ff9a5fb1  artifacts/0.4.0/QueenBee-win-x64-dev.zip
+b3e9224074fe82c3e26d5417abbfd7ae8625250f9ca3d59b4d66106f05242164  tools/ios/package-lock.json
+1ffabb2f0e7564f798201893b4865a455e5169534b1bfa36006b0a5ce686f009  packaging/node-runtime/package-lock.json

@@ -1,0 +1,3 @@
+PASS JSON Schema: package, parameters, run envelope and negative cases
+PASS SQLite: writer conflict, command deduplication, unknown result quarantine, evidence, stale lease, audit and integrity
+PASS plan: 7 project phases and 16 acceptance scenarios present (not executed)

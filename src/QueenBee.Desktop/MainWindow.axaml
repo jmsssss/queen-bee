@@ -1,0 +1,137 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="QueenBee.Desktop.MainWindow" x:CompileBindings="False" Title="Queen Bee   ·   本地设备管理" Width="1440" Height="900" MinWidth="1100" MinHeight="700"
+ Background="White" Foreground="#1C2C40" FontSize="14" WindowStartupLocation="CenterScreen">
+ <Grid RowDefinitions="30,52,*,210,28">
+  <Menu Background="#F6F8FB">
+   <MenuItem Header="文件"><MenuItem Header="导入随包示例" Click="LoadExamples"/><MenuItem Header="导入脚本包…" Click="Import"/><MenuItem Header="关闭窗口" Click="ExitWindow"/></MenuItem>
+   <MenuItem Header="设备"><MenuItem Header="分组与批量挂载…" Click="ConfigureBatch"/><MenuItem Header="刷新设备" Click="Refresh"/><MenuItem Header="只读会话验证" Click="Probe"/></MenuItem>
+   <MenuItem Header="任务"><MenuItem Header="挂载并执行" Click="Run"/><MenuItem Header="加入设备队列" Click="Enqueue"/><MenuItem Header="撤销所选排队任务" Click="Withdraw"/><MenuItem Header="停止本机任务" Click="Halt"/><MenuItem Header="解除本机停止" Click="Reset"/></MenuItem>
+   <MenuItem Header="工具"><MenuItem Header="环境诊断…" Click="Diagnose"/><MenuItem Header="只读检查数据库或备份…" Click="InspectDatabase"/><MenuItem Header="重新检测环境" Click="Refresh"/></MenuItem>
+  </Menu>
+  <Border Grid.Row="1" BorderBrush="#CDD6E0" BorderThickness="0,1" Background="#FAFBFC" Padding="14,0">
+   <DockPanel VerticalAlignment="Center">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+     <Button Click="Reset" Content="解除停止"/>
+     <Button Click="Halt" Background="#B92E36" Foreground="White" Content="■   本机急停"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+     <Viewbox x:Name="Brand" Width="28" Height="30"><Canvas Width="30" Height="34">
+      <Path Fill="#F5B524" Data="M15,0 L30,8 L30,26 L15,34 L0,26 L0,8 Z"/>
+      <Path Fill="#233449" Data="M5,10 H25 V14 H5 Z M5,19 H25 V23 H5 Z"/>
+     </Canvas></Viewbox>
+     <TextBlock Text="Queen Bee" VerticalAlignment="Center" FontWeight="Bold" FontSize="18" Margin="0,0,16,0"/>
+     <Button Click="Refresh" Content="刷新设备" ToolTip.Tip="F5 / Ctrl 或 Cmd + R"/>
+     <Button Click="Probe" Content="验证会话"/>
+     <Button Click="Diagnose" Content="环境诊断"/>
+     <Button Click="Import" Content="导入脚本…"/>
+     <Button Click="Run" Background="#145DA8" Foreground="White" Content="▶   挂载并运行"/>
+     <Button Click="Pause" Content="暂停"/><Button Click="Resume" Content="恢复"/><Button Click="Stop" Content="停止" ToolTip.Tip="停止所选运行实例，同时取消这台设备的后续排队任务"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="2" ColumnDefinitions="198,*,306">
+   <Border Background="#F5F7FA" BorderBrush="#CFD7E1" BorderThickness="0,0,1,0" Padding="14,15">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Bottom" Spacing="7">
+      <TextBlock Classes="title" Text="运行环境"/>
+      <TextBlock Classes="note" Text="{Binding Versions}" LineHeight="22"/>
+     </StackPanel>
+     <StackPanel Spacing="10">
+      <TextBlock Classes="title" Text="终端与设备"/>
+      <TreeView Margin="-10,0,0,0">
+       <TreeViewItem IsExpanded="True" Header="本机终端">
+        <TreeViewItem Header="{Binding CountText}" IsSelected="True"/>
+       </TreeViewItem>
+      </TreeView>
+      <ComboBox ItemsSource="{Binding GroupNames}" SelectedItem="{Binding GroupFilter}" HorizontalAlignment="Stretch" ToolTip.Tip="筛选当前在线的分组成员"/>
+      <Button Click="ConfigureBatch" Content="分组与批量挂载…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+      <Separator/>
+      <TextBlock Classes="title" Text="已安装脚本"/>
+      <ListBox ItemsSource="{Binding Packages}" SelectedItem="{Binding SelectedPackage}" Background="Transparent" BorderThickness="0" Margin="-8,0,0,0" MaxHeight="170">
+       <ListBox.ItemTemplate><DataTemplate>
+        <StackPanel Spacing="3"><TextBlock Text="{Binding Name}"/><TextBlock Classes="note" Text="{Binding Version}"/></StackPanel>
+       </DataTemplate></ListBox.ItemTemplate>
+      </ListBox>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="1" RowDefinitions="52,*,Auto">
+    <Grid ColumnDefinitions="*,230" Margin="16,0">
+     <TextBlock Classes="title" VerticalAlignment="Center" Text="USB 真机列表"/>
+     <TextBox Grid.Column="1" PlaceholderText="搜索设备 ID、机型或系统" VerticalAlignment="Center" Text="{Binding Search}"/>
+    </Grid>
+    <DataGrid Grid.Row="1" x:Name="Devices" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" SelectionMode="Extended" CanUserResizeColumns="True">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="设备 ID" Width="1.6*" Binding="{Binding Id}"/>
+      <DataGridTextColumn Header="机型" Width="*" Binding="{Binding Model}"/>
+      <DataGridTextColumn Header="iOS" Width="75" Binding="{Binding Ios}"/>
+      <DataGridTextColumn Header="配对" Width="80" Binding="{Binding Paired}"/>
+      <DataGridTextColumn Header="隧道" Width="80" Binding="{Binding Tunnel}"/>
+      <DataGridTextColumn Header="WDA" Width="92" Binding="{Binding WdaInstalled}"/>
+      <DataGridTextColumn Header="状态" Width="1.2*" Binding="{Binding Status}"/>
+      <DataGridTextColumn Header="故障原因" Width="1.5*" Binding="{Binding Issue}"/>
+     </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" IsVisible="{Binding Empty}" IsHitTestVisible="False">
+     <Path Stroke="#8A9BAF" StrokeThickness="2" HorizontalAlignment="Center" Data="M4,1 H24 Q28,1 28,5 V42 Q28,46 24,46 H4 Q0,46 0,42 V5 Q0,1 4,1 M9,6 H19 M9,41 H19"/>
+     <TextBlock Classes="title" Text="{Binding EmptyTitle}" HorizontalAlignment="Center"/>
+     <TextBlock Classes="note" Text="{Binding EmptyHelp}" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <Border Grid.Row="2" Background="#FFF6DE" Padding="14,9" IsVisible="{Binding HasIssues}">
+     <TextBlock Text="{Binding Issues}" Foreground="#7B5100" TextWrapping="Wrap"/>
+    </Border>
+   </Grid>
+   <Border Grid.Column="2" BorderBrush="#CFD7E1" BorderThickness="1,0,0,0" Padding="16,14">
+    <ScrollViewer><StackPanel Spacing="10">
+     <TextBlock Classes="title" Text="所选设备"/><TextBlock Text="{Binding DeviceSummary}" Classes="note"/>
+     <Separator/>
+     <TextBlock Classes="title" Text="脚本与挂载"/>
+     <ComboBox ItemsSource="{Binding Packages}" SelectedItem="{Binding SelectedPackage}" HorizontalAlignment="Stretch" PlaceholderText="请先导入 .nxscript"/>
+     <TextBlock Classes="note" Text="{Binding PackageDetails}" LineHeight="21"/>
+     <Button Click="ReplayScript" Content="离线回放…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" ToolTip.Tip="用场景文件驱动独立 Worker，不连接手机"/>
+     <TextBlock Classes="title" Text="运行参数"/>
+     <StackPanel x:Name="Form" Spacing="7"/>
+     <TextBlock Classes="note" Text="单机直运行使用当前表单。使用模板和单机覆盖时，请打开“分组与批量挂载”。"/>
+     <Grid ColumnDefinitions="*,Auto">
+      <Button Click="Run" Content="挂载并运行" Background="#145DA8" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,8,0"/>
+      <Button Grid.Column="1" Click="Unload" Content="卸载版本"/>
+     </Grid>
+     <Button Click="Enqueue" Content="加入设备队列" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" ToolTip.Tip="空闲时立即运行。忙时按提交顺序等待，最多 8 项。"/>
+     <TextBlock Classes="note" Text="空闲即运行，排队最长 120 秒。停止当前运行会清空本机该设备的队列。"/>
+    </StackPanel></ScrollViewer>
+   </Border>
+  </Grid>
+  <Border Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="#CFD7E1">
+   <Grid ColumnDefinitions="3*,2*">
+    <Grid RowDefinitions="38,*">
+     <DockPanel Margin="14,0,8,0">
+      <Button DockPanel.Dock="Right" Click="Withdraw" Content="撤销排队" IsEnabled="{Binding CanWithdraw}" ToolTip.Tip="只撤销所选等待项，不会停止已开始的任务"/>
+      <TextBlock DockPanel.Dock="Left" Text="任务记录" Classes="title" VerticalAlignment="Center" Margin="0,0,18,0"/>
+      <TextBlock Text="{Binding QueueSummary}" Classes="note" VerticalAlignment="Center"/>
+     </DockPanel>
+     <DataGrid Grid.Row="1" ItemsSource="{Binding Runs}" SelectedItem="{Binding SelectedRun}" SelectionMode="Single">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="时间 (UTC)" Width="165" Binding="{Binding Time}"/>
+       <DataGridTextColumn Header="设备" Width="*" Binding="{Binding Device}"/>
+       <DataGridTextColumn Header="脚本" Width="1.4*" Binding="{Binding Script}"/>
+       <DataGridTextColumn Header="实例状态" Width="*" Binding="{Binding Stage}"/>
+       <DataGridTextColumn Header="动作 / 等待截止 / 原因" Width="1.3*" Binding="{Binding Action}"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="#CFD7E1" Padding="14,9">
+     <Grid RowDefinitions="30,*">
+      <TextBlock Text="运行日志" Classes="title"/>
+      <ScrollViewer Grid.Row="1"><TextBlock Text="{Binding Log}" Classes="note" LineHeight="23"/></ScrollViewer>
+     </Grid>
+    </Border>
+   </Grid>
+  </Border>
+  <Border Grid.Row="4" Background="#203951" Padding="14,0">
+   <DockPanel VerticalAlignment="Center">
+    <TextBlock DockPanel.Dock="Right" Text="Queen Bee   0.4.0    ·    本地模式" Foreground="White" FontSize="13"/>
+    <TextBlock Text="{Binding Status}" Foreground="White" FontSize="13"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>

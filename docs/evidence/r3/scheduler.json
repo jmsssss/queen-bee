@@ -1,0 +1,1 @@
+{"source":"SIMULATED_SCHEDULER_ONLY","storage":"SQLite in memory","realPhones":0,"realWorkers":0,"startUtc":"2026-12-22T11:54:20.085341+00:00","endUtc":"2026-12-22T11:54:21.130952+00:00","contexts":100,"running":100,"queued":200,"totalCancelled":300,"enqueueSamples":200,"p50Ms":2.464,"p95Ms":2.7378,"p99Ms":5.3745,"haltAckMs":0.9341,"haltSamples":1,"startedAfterHalt":0}

@@ -1,0 +1,19 @@
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/QueenBee.Contracts.dll
+  QueenBee.Domain -> <workspace>/src/QueenBee.Domain/bin/Release/net10.0/QueenBee.Domain.dll
+  QueenBee.Drivers.Abstractions -> <workspace>/src/QueenBee.Drivers.Abstractions/bin/Release/net10.0/QueenBee.Drivers.Abstractions.dll
+  QueenBee.Runtime.Worker -> <workspace>/src/QueenBee.Runtime.Worker/bin/Release/net10.0/QueenBee.Runtime.Worker.dll
+  QueenBee.Scripting -> <workspace>/src/QueenBee.Scripting/bin/Release/net10.0/QueenBee.Scripting.dll
+  QueenBee.Storage -> <workspace>/src/QueenBee.Storage/bin/Release/net10.0/QueenBee.Storage.dll
+  QueenBee.Platform.Mac -> <workspace>/src/QueenBee.Platform.Mac/bin/Release/net10.0/QueenBee.Platform.Mac.dll
+  QueenBee.Platform.Windows -> <workspace>/src/QueenBee.Platform.Windows/bin/Release/net10.0/QueenBee.Platform.Windows.dll
+  QueenBee.Drivers.Appium -> <workspace>/src/QueenBee.Drivers.Appium/bin/Release/net10.0/QueenBee.Drivers.Appium.dll
+  QueenBee.Cli -> <workspace>/src/QueenBee.Cli/bin/Release/net10.0/nx.dll
+  QueenBee.Agent -> <workspace>/src/QueenBee.Agent/bin/Release/net10.0/QueenBee.Agent.dll
+  QueenBee.Tests -> <workspace>/tests/QueenBee.Tests/bin/Release/net10.0/QueenBee.Tests.dll
+  QueenBee.Desktop -> <workspace>/src/QueenBee.Desktop/bin/Release/net10.0/QueenBee.Desktop.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.32

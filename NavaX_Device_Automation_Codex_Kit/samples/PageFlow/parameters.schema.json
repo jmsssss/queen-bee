@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PageFlow parameters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "maxPages"
+  ],
+  "properties": {
+    "maxPages": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10,
+      "default": 3
+    }
+  }
+}

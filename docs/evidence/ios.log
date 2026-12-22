@@ -1,0 +1,7 @@
+** BUILD SUCCEEDED **
+** TEST BUILD SUCCEEDED **
+93fb576eb91409e34db70aff2449f8af6194fabc78c0ab46186c88ffb245123f  artifacts/ios-unsigned/QueenBeeFixture.app.zip
+f6ab58c66a302f7da927fc46a16738b89b763e1e279c2e97d5c278fd402de07e  artifacts/ios-unsigned/WebDriverAgentRunner-Runner.app.zip
+.tools/fixture/Build/Products/Release-iphoneos/QueenBeeFixture.app/QueenBeeFixture: Mach-O 64-bit executable arm64
+.tools/wda/Build/Products/Release-iphoneos/WebDriverAgentRunner-Runner.app/WebDriverAgentRunner-Runner: Mach-O universal binary with 1 architecture: [arm64:Mach-O 64-bit executable arm64]
+.tools/wda/Build/Products/Release-iphoneos/WebDriverAgentRunner-Runner.app/WebDriverAgentRunner-Runner (for architecture arm64):	Mach-O 64-bit executable arm64

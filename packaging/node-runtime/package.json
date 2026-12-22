@@ -1,0 +1,6 @@
+{
+  "name":"queenbee-portable-node",
+  "version":"0.2.0",
+  "private":true,
+  "optionalDependencies":{"node-win-x64":"24.24.0","node-bin-darwin-arm64":"24.24.0"}
+}

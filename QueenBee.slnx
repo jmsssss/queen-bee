@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QueenBee.Agent/QueenBee.Agent.csproj" />
+    <Project Path="src/QueenBee.Cli/QueenBee.Cli.csproj" />
+    <Project Path="src/QueenBee.Contracts/QueenBee.Contracts.csproj" />
+    <Project Path="src/QueenBee.Desktop/QueenBee.Desktop.csproj" />
+    <Project Path="src/QueenBee.Domain/QueenBee.Domain.csproj" />
+    <Project Path="src/QueenBee.Drivers.Abstractions/QueenBee.Drivers.Abstractions.csproj" />
+    <Project Path="src/QueenBee.Drivers.Appium/QueenBee.Drivers.Appium.csproj" />
+    <Project Path="src/QueenBee.Platform.Mac/QueenBee.Platform.Mac.csproj" />
+    <Project Path="src/QueenBee.Platform.Windows/QueenBee.Platform.Windows.csproj" />
+    <Project Path="src/QueenBee.Runtime.Worker/QueenBee.Runtime.Worker.csproj" />
+    <Project Path="src/QueenBee.Scripting/QueenBee.Scripting.csproj" />
+    <Project Path="src/QueenBee.Storage/QueenBee.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QueenBee.Tests/QueenBee.Tests.csproj" />
+  </Folder>
+</Solution>

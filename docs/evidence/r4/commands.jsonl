@@ -1,0 +1,8 @@
+{"code":0,"message":"OK","data":{"key":"分页检查","digest":"06e172b24bfbea2444a241dbbe20cb699f60d7ab724d55249095b630a8e55658","saved":true}}
+{"code":0,"message":"OK","data":[{"name":"分页检查","parameters":{"maxPages":5}}]}
+{"code":0,"message":"OK","data":[]}
+{"code":0,"message":"OK","data":[]}
+{"code":4,"message":"NO_GROUP","data":null}
+{"code":2,"message":"SCHEMA_REJECTED","data":null}
+{"code":0,"message":"OK","data":{"capacity":8,"items":[]}}
+{"code":4,"message":"OFFLINE","data":null}

@@ -1,0 +1,4 @@
+No errors detected in compressed data of artifacts/QueenBee-win-x64-dev.zip.
+hdiutil: verify: checksum of "artifacts/QueenBee-osx-arm64-dev.dmg" is VALID
+artifacts/QueenBee-osx-arm64-dev.dmg: OK
+artifacts/QueenBee-win-x64-dev.zip: OK

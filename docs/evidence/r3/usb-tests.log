@@ -1,0 +1,11 @@
+✔ USB enumeration never selects network rows (0.345208ms)
+✔ tunnel belongs to the same USB attachment (0.282083ms)
+✔ targeted lookup never requests all apps and closes on failure (0.63575ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.893208

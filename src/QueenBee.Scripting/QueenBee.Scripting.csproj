@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/QueenBee.Domain/QueenBee.Domain.csproj" />
+    <PackageReference Include="JsonSchema.Net" Version="9.7.3" />
+    <EmbeddedResource Include="../../contracts/*.schema.json" />
+  </ItemGroup>
+</Project>

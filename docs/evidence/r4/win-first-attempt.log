@@ -1,0 +1,50 @@
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Desktop -> <workspace>/src/QueenBee.Desktop/bin/Release/net10.0/win-x64/QueenBee.Desktop.dll
+  QueenBee.Desktop -> <workspace>/artifacts/0.4.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Domain -> <workspace>/src/QueenBee.Domain/bin/Release/net10.0/win-x64/QueenBee.Domain.dll
+  QueenBee.Drivers.Abstractions -> <workspace>/src/QueenBee.Drivers.Abstractions/bin/Release/net10.0/win-x64/QueenBee.Drivers.Abstractions.dll
+  QueenBee.Storage -> <workspace>/src/QueenBee.Storage/bin/Release/net10.0/win-x64/QueenBee.Storage.dll
+  QueenBee.Scripting -> <workspace>/src/QueenBee.Scripting/bin/Release/net10.0/win-x64/QueenBee.Scripting.dll
+  QueenBee.Platform.Mac -> <workspace>/src/QueenBee.Platform.Mac/bin/Release/net10.0/win-x64/QueenBee.Platform.Mac.dll
+  QueenBee.Platform.Windows -> <workspace>/src/QueenBee.Platform.Windows/bin/Release/net10.0/win-x64/QueenBee.Platform.Windows.dll
+  QueenBee.Drivers.Appium -> <workspace>/src/QueenBee.Drivers.Appium/bin/Release/net10.0/win-x64/QueenBee.Drivers.Appium.dll
+  QueenBee.Agent -> <workspace>/src/QueenBee.Agent/bin/Release/net10.0/win-x64/QueenBee.Agent.dll
+  QueenBee.Agent -> <workspace>/artifacts/0.4.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Runtime.Worker -> <workspace>/src/QueenBee.Runtime.Worker/bin/Release/net10.0/win-x64/QueenBee.Runtime.Worker.dll
+  QueenBee.Runtime.Worker -> <workspace>/artifacts/0.4.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Domain -> <workspace>/src/QueenBee.Domain/bin/Release/net10.0/win-x64/QueenBee.Domain.dll
+  QueenBee.Scripting -> <workspace>/src/QueenBee.Scripting/bin/Release/net10.0/win-x64/QueenBee.Scripting.dll
+  QueenBee.Cli -> <workspace>/src/QueenBee.Cli/bin/Release/net10.0/win-x64/nx.dll
+  QueenBee.Cli -> <workspace>/artifacts/0.4.0/win-x64/
+
+added 1 package in 1s
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open '<workspace>/artifacts/0.4.0/win-x64/tools/ios/node_modules/lru-cache/dist/esm/node/perf.js.map'
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm error A complete log of this run can be found in: <home>/.npm/_logs/2026-12-22T12_06_31_108Z-debug-0.log
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: npm ci --ignore-scripts --no-audit --no-fund --no-bin-links --os=win32 --cpu=x64
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at restore (file://<home>/Documents/work/queen%20bee/packaging/stage-runtime.mjs:22:9)
+    at file://<home>/Documents/work/queen%20bee/packaging/stage-runtime.mjs:26:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 65997,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v24.24.0

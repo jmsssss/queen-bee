@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NavaX Script Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "engine",
+    "sdkMajor",
+    "entry",
+    "parameters",
+    "permissions",
+    "targets",
+    "multiInstance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "engine": {
+      "const": "javascript"
+    },
+    "sdkMajor": {
+      "const": 1
+    },
+    "entry": {
+      "const": "main.js"
+    },
+    "parameters": {
+      "const": "parameters.schema.json"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ui.read",
+          "ui.tap",
+          "ui.wait",
+          "ui.swipe",
+          "ui.setTestValue",
+          "device.info",
+          "timer",
+          "storage.private",
+          "log"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$"
+      },
+      "uniqueItems": true
+    },
+    "multiInstance": {
+      "type": "boolean"
+    }
+  }
+}

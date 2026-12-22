@@ -1,0 +1,1 @@
+{"events":[{"type":"start"},{"type":"result","effectId":"read","ok":true,"value":1},{"type":"deviceLost"}],"expectedOperations":["ui.read","ui.tap"],"expectedStatus":"unknown"}

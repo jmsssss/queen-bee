@@ -1,0 +1,18 @@
+{
+  "id": "io.navax.pageflow",
+  "name": "翻页验证",
+  "version": "1.0.0",
+  "engine": "javascript",
+  "sdkMajor": 1,
+  "entry": "main.js",
+  "parameters": "parameters.schema.json",
+  "permissions": [
+    "ui.read",
+    "ui.tap",
+    "ui.wait"
+  ],
+  "targets": [
+    "io.navax.fixture"
+  ],
+  "multiInstance": true
+}

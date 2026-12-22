@@ -1,0 +1,1 @@
+{"parameters":{"maxPages":2},"events":[{"type":"start"},{"type":"result","effectId":"read","ok":true,"value":2}],"expectedOperations":["ui.read"],"expectedStatus":"completed"}

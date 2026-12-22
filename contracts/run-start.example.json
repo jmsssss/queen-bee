@@ -1,0 +1,16 @@
+{
+  "protocolVersion": 1,
+  "commandId": "cmd_024",
+  "batchId": "batch_04",
+  "deviceId": "device_01",
+  "agentId": "mac_01",
+  "epoch": 9,
+  "seq": 24,
+  "issuedAt": "2026-12-22T06:04:00Z",
+  "expiresAt": "2026-12-22T06:04:15Z",
+  "kind": "run.start",
+  "payload": {
+    "bindingId": "bind_a"
+  },
+  "runId": "run_018"
+}

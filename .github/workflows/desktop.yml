@@ -1,0 +1,50 @@
+name: Queen Bee desktop
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: npm ci --prefix tools/ios --no-audit --no-fund
+      - run: node tests/pageflow.test.cjs
+      - run: node --test tests/usb.test.mjs
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'x64 required' }
+          ./build.ps1
+          & "artifacts/0.4.0/win-x64/nx.exe" script replay samples/PageFlow --dev --scenario samples/Replays/advance.json
+          if ($LASTEXITCODE -ne 0) { throw 'Worker replay failed' }
+          $proc = Start-Process -FilePath 'artifacts/0.4.0/win-x64/QueenBee.Desktop.exe' -ArgumentList '--smoke','--start-agent','--lab','--examples','--config-smoke' -PassThru -Wait
+          if ($proc.ExitCode -ne 0 -or !(Test-Path desktop.png) -or !(Test-Path configuration.png)) { throw 'UI smoke failed' }
+      - if: runner.os == 'macOS'
+        run: |
+          test "$(uname -m)" = arm64
+          ./build.sh
+          "artifacts/0.4.0/osx-arm64/Queen Bee.app/Contents/MacOS/QueenBee.Desktop" --smoke --start-agent --lab --examples --config-smoke
+          test -s configuration.png
+          test -s desktop.png
+          QB_SCREENSHOT=headless.png "artifacts/0.4.0/osx-arm64/Queen Bee.app/Contents/MacOS/QueenBee.Desktop" --smoke --headless
+          test -s headless.png
+          tools/ios/build-unsigned.sh
+      - run: node tests/portable.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QueenBee-${{ matrix.os }}
+          path: |
+            artifacts/0.4.0/*.zip*
+            artifacts/0.4.0/*.exe*
+            artifacts/0.4.0/*.dmg*
+            artifacts/ios-unsigned/
+            desktop.png
+            configuration.png

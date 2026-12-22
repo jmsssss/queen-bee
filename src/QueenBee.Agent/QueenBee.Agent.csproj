@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/QueenBee.Drivers.Appium/QueenBee.Drivers.Appium.csproj" />
+    <ProjectReference Include="../../src/QueenBee.Platform.Windows/QueenBee.Platform.Windows.csproj" />
+    <ProjectReference Include="../../src/QueenBee.Platform.Mac/QueenBee.Platform.Mac.csproj" />
+    <ProjectReference Include="../../src/QueenBee.Storage/QueenBee.Storage.csproj" />
+    <ProjectReference Include="../../src/QueenBee.Scripting/QueenBee.Scripting.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+</Project>

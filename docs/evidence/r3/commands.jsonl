@@ -1,0 +1,9 @@
+{"code":0,"message":"OK","data":{"capacity":8,"items":[]}}
+{"code":0,"message":"OK","data":[]}
+{"code":4,"message":"NOT_QUEUED","data":null}
+{"code":2,"message":"WAIT_RANGE","data":null}
+{"code":4,"message":"NO_BINDING","data":null}
+{"code":4,"message":"OFFLINE","data":null}
+{"code":4,"message":"OFFLINE","data":null}
+{"code":0,"message":"OK","data":{"halted":true,"pending":0,"withdrawn":0,"devices":[]}}
+{"code":0,"message":"OK","data":{"halted":false}}

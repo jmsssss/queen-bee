@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.csv text eol=crlf
+*.ps1 text eol=lf
+*.sh text eol=lf
+NavaX_Device_Automation_Codex_Kit/** -text
+NavaX_Device_Automation_Codex.md -text

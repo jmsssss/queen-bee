@@ -1,0 +1,3 @@
+﻿主机,系统版本,机型,iOS,设备别名,Xcode构建版本,WDA构建版本,签名到期日,Node,Appium,XCUITest Driver,RemoteXPC,USB拓扑,冷启动,拔插恢复,设备重启,证据地址
+Windows x64,,,,,,,,,,,,,未验证,未验证,未验证,
+macOS arm64,,,,,,,,,,,,,未验证,未验证,未验证,

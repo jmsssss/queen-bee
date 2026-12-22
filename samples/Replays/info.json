@@ -1,0 +1,1 @@
+{"events":[{"type":"start"},{"type":"result","effectId":"info","ok":true,"value":{"model":"OFFLINE","ios":"OFFLINE"}}],"expectedOperations":["device.info"],"expectedStatus":"completed"}

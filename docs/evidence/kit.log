@@ -1,0 +1,6 @@
+Python 3.11.12
+PASS JSON Schema: package, parameters, run envelope and negative cases
+PASS SQLite: writer conflict, command deduplication, unknown result quarantine, evidence, stale lease, audit and integrity
+PASS plan: 7 project phases and 16 acceptance scenarios present (not executed)
+v24.24.0
+PASS PageFlow: independent parameters, single tap, verification, page limit, duplicate events, disconnect, stop, late replies, bad input, mismatched page

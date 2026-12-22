@@ -1,0 +1,9 @@
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: <workspace>/artifacts/0.2.0/osx-arm64/Queen Bee.app/Contents/MacOS
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+desktop exit=0

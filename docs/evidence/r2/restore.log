@@ -1,0 +1,14 @@
+  正在确定要还原的项目…
+  已还原 <workspace>/src/QueenBee.Drivers.Abstractions/QueenBee.Drivers.Abstractions.csproj (用时 133 毫秒)。
+  已还原 <workspace>/src/QueenBee.Domain/QueenBee.Domain.csproj (用时 134 毫秒)。
+  已还原 <workspace>/src/QueenBee.Contracts/QueenBee.Contracts.csproj (用时 132 毫秒)。
+  已还原 <workspace>/src/QueenBee.Cli/QueenBee.Cli.csproj (用时 139 毫秒)。
+  已还原 <workspace>/src/QueenBee.Storage/QueenBee.Storage.csproj (用时 146 毫秒)。
+  已还原 <workspace>/src/QueenBee.Runtime.Worker/QueenBee.Runtime.Worker.csproj (用时 138 毫秒)。
+  已还原 <workspace>/src/QueenBee.Scripting/QueenBee.Scripting.csproj (用时 139 毫秒)。
+  已还原 <workspace>/src/QueenBee.Platform.Mac/QueenBee.Platform.Mac.csproj (用时 134 毫秒)。
+  已还原 <workspace>/src/QueenBee.Platform.Windows/QueenBee.Platform.Windows.csproj (用时 134 毫秒)。
+  已还原 <workspace>/src/QueenBee.Drivers.Appium/QueenBee.Drivers.Appium.csproj (用时 134 毫秒)。
+  已还原 <workspace>/src/QueenBee.Desktop/QueenBee.Desktop.csproj (用时 166 毫秒)。
+  已还原 <workspace>/tests/QueenBee.Tests/QueenBee.Tests.csproj (用时 189 毫秒)。
+  已还原 <workspace>/src/QueenBee.Agent/QueenBee.Agent.csproj (用时 30 毫秒)。

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/QueenBee.Drivers.Abstractions/QueenBee.Drivers.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

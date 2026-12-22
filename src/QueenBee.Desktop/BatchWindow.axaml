@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="QueenBee.Desktop.BatchWindow" x:CompileBindings="False" Title="Queen Bee   ·   分组与批量挂载"
+ Background="White" Foreground="#1C2C40" Width="1040" Height="680" MinWidth="940" MinHeight="630"
+ WindowStartupLocation="CenterOwner" FontSize="14">
+ <Window.Styles>
+  <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+  <Style Selector="Border.panel"><Setter Property="Padding" Value="16,12"/><Setter Property="BorderBrush" Value="#CFD7E1"/><Setter Property="BorderThickness" Value="0,0,1,1"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="54,238,52,*,42,58">
+  <Border Background="#203951" Padding="18,0">
+   <DockPanel VerticalAlignment="Center">
+    <TextBlock DockPanel.Dock="Right" Foreground="#E5EFFA" Text="{Binding Selection}" VerticalAlignment="Center"/>
+    <TextBlock DockPanel.Dock="Left" Text="分组与批量挂载" Foreground="White" FontWeight="SemiBold" FontSize="17" Margin="0,0,24,0"/>
+    <TextBlock Text="{Binding ScriptTitle}" Foreground="White" VerticalAlignment="Center"/>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1" ColumnDefinitions="*,*,*" Background="#F7F9FC" IsEnabled="{Binding Available}">
+   <Border Classes="panel">
+    <StackPanel Spacing="9">
+     <TextBlock Text="设备分组" Classes="title"/>
+     <ComboBox ItemsSource="{Binding Groups}" SelectedItem="{Binding Group}"/>
+     <TextBox Text="{Binding NewGroup}" PlaceholderText="新分组名称" MaxLength="48"/>
+     <StackPanel Orientation="Horizontal" Spacing="6">
+      <Button Click="SaveGroup" Content="保存所选设备"/>
+      <Button Click="RemoveGroup" Content="删除组" IsEnabled="{Binding HasGroup}"/>
+     </StackPanel>
+     <TextBlock Classes="note" Text="用主窗口选中的设备新建分组。删除分组会保留设备与已有挂载。"/>
+    </StackPanel>
+   </Border>
+   <Border Grid.Column="1" Classes="panel">
+    <StackPanel Spacing="9">
+     <TextBlock Text="脚本参数模板" Classes="title"/>
+     <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding Template}"/>
+     <TextBox Text="{Binding NewTemplate}" PlaceholderText="新模板名称" MaxLength="48"/>
+     <StackPanel Orientation="Horizontal" Spacing="6">
+      <Button Click="SaveTemplate" Content="存为新模板"/>
+      <Button Click="RemoveTemplate" Content="删除模板" IsEnabled="{Binding HasTemplate}"/>
+     </StackPanel>
+     <TextBlock Classes="note" Text="{Binding TemplateDetail}" MaxHeight="57"/>
+    </StackPanel>
+   </Border>
+   <Border Grid.Column="2" Classes="panel">
+    <StackPanel Spacing="9">
+     <TextBlock Text="单机覆盖" Classes="title"/>
+     <ComboBox PlaceholderText="请先选择设备或分组" ItemsSource="{Binding Members}" SelectedItem="{Binding Member}"/>
+     <TextBlock Classes="note" MinHeight="32" Text="{Binding OverrideDetail}" MaxHeight="36"/>
+     <StackPanel Orientation="Horizontal" Spacing="6">
+      <Button Click="SaveOverride" Content="写入表单值" IsEnabled="{Binding CanOverride}"/>
+      <Button Click="RemoveOverride" Content="清除覆盖" IsEnabled="{Binding HasOverride}"/>
+     </StackPanel>
+     <TextBlock Classes="note" Text="模板与单机覆盖使用主窗口当前表单值，仅对所选脚本版本生效。"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="16,0" IsEnabled="{Binding Available}">
+   <CheckBox Content="仅挂载就绪设备" IsChecked="{Binding ReadyOnly}" Margin="0,0,18,0"/>
+   <CheckBox Grid.Column="1" Content="忙时排队" IsChecked="{Binding Enqueue}" Margin="0,0,18,0"/>
+   <CheckBox Grid.Column="2" Content="本次用表单覆盖" IsChecked="{Binding ApplyForm}" Margin="0,0,12,0"/>
+   <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{Binding FormDetail}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FormDetail}" Foreground="#145DA8"/>
+   <Button Grid.Column="4" Content="刷新预览" Click="Preview"/>
+  </Grid>
+  <Grid Grid.Row="3">
+   <DataGrid ItemsSource="{Binding Rows}" CanUserResizeColumns="True">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="设备 ID" Binding="{Binding Device}" Width="180"/>
+     <DataGridTextColumn Header="生效参数" Binding="{Binding Parameters}" Width="2*"/>
+     <DataGridTextColumn Header="参数来源" Binding="{Binding Sources}" Width="2*"/>
+     <DataGridTextColumn Header="就绪状态 / 原因" Binding="{Binding Status}" Width="1.5*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+   <StackPanel IsVisible="{Binding Empty}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" Margin="0,26,0,0">
+    <TextBlock Text="{Binding Hint}" HorizontalAlignment="Center" Classes="title"/>
+    <TextBlock Text="参数优先级从低到高依次为默认值、模板、单机覆盖、本次表单。" Classes="note"/>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="4" Background="#EDF4FC" Padding="16,0">
+   <TextBlock Text="{Binding Notice}" VerticalAlignment="Center" Foreground="#174B80" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Notice}"/>
+  </Border>
+  <DockPanel Grid.Row="5" Margin="16,0" VerticalAlignment="Center" LastChildFill="False">
+   <Button DockPanel.Dock="Left" Content="本机急停" Click="Halt" Foreground="White" Background="#B92E36"/>
+   <Button DockPanel.Dock="Right" Content="关闭" Click="Exit" Margin="8,0,0,0" IsEnabled="{Binding Available}"/>
+   <Button DockPanel.Dock="Right" Content="{Binding SubmitLabel}" IsEnabled="{Binding CanBind}" Click="StartBatch" Foreground="White" Background="#145DA8" Margin="8,0,0,0"/>
+   <Button DockPanel.Dock="Right" Content="仅保存挂载" IsEnabled="{Binding CanBind}" Click="SaveBatch"/>
+  </DockPanel>
+ </Grid>
+</Window>

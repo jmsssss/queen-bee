@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>nx</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/QueenBee.Scripting/QueenBee.Scripting.csproj" />
+  </ItemGroup>
+</Project>

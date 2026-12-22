@@ -1,0 +1,30 @@
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Desktop -> <workspace>/src/QueenBee.Desktop/bin/Release/net10.0/win-x64/QueenBee.Desktop.dll
+  QueenBee.Desktop -> <workspace>/artifacts/0.2.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Domain -> <workspace>/src/QueenBee.Domain/bin/Release/net10.0/win-x64/QueenBee.Domain.dll
+  QueenBee.Drivers.Abstractions -> <workspace>/src/QueenBee.Drivers.Abstractions/bin/Release/net10.0/win-x64/QueenBee.Drivers.Abstractions.dll
+  QueenBee.Scripting -> <workspace>/src/QueenBee.Scripting/bin/Release/net10.0/win-x64/QueenBee.Scripting.dll
+  QueenBee.Storage -> <workspace>/src/QueenBee.Storage/bin/Release/net10.0/win-x64/QueenBee.Storage.dll
+  QueenBee.Platform.Windows -> <workspace>/src/QueenBee.Platform.Windows/bin/Release/net10.0/win-x64/QueenBee.Platform.Windows.dll
+  QueenBee.Platform.Mac -> <workspace>/src/QueenBee.Platform.Mac/bin/Release/net10.0/win-x64/QueenBee.Platform.Mac.dll
+  QueenBee.Drivers.Appium -> <workspace>/src/QueenBee.Drivers.Appium/bin/Release/net10.0/win-x64/QueenBee.Drivers.Appium.dll
+  QueenBee.Agent -> <workspace>/src/QueenBee.Agent/bin/Release/net10.0/win-x64/QueenBee.Agent.dll
+  QueenBee.Agent -> <workspace>/artifacts/0.2.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Runtime.Worker -> <workspace>/src/QueenBee.Runtime.Worker/bin/Release/net10.0/win-x64/QueenBee.Runtime.Worker.dll
+  QueenBee.Runtime.Worker -> <workspace>/artifacts/0.2.0/win-x64/
+  QueenBee.Contracts -> <workspace>/src/QueenBee.Contracts/bin/Release/net10.0/win-x64/QueenBee.Contracts.dll
+  QueenBee.Domain -> <workspace>/src/QueenBee.Domain/bin/Release/net10.0/win-x64/QueenBee.Domain.dll
+  QueenBee.Scripting -> <workspace>/src/QueenBee.Scripting/bin/Release/net10.0/win-x64/QueenBee.Scripting.dll
+  QueenBee.Cli -> <workspace>/src/QueenBee.Cli/bin/Release/net10.0/win-x64/nx.dll
+  QueenBee.Cli -> <workspace>/artifacts/0.2.0/win-x64/
+
+added 1 package in 1s
+
+added 211 packages in 2s
+Runtime staged win-x64 9 files verified
+<workspace>/artifacts/0.2.0/win-x64/QueenBee.Desktop.exe:        PE32+ executable (GUI) x86-64, for MS Windows
+<workspace>/artifacts/0.2.0/win-x64/QueenBee.Agent.exe:          PE32+ executable (console) x86-64, for MS Windows
+<workspace>/artifacts/0.2.0/win-x64/QueenBee.Runtime.Worker.exe: PE32+ executable (console) x86-64, for MS Windows
+<workspace>/artifacts/0.2.0/win-x64/nx.exe:                      PE32+ executable (console) x86-64, for MS Windows

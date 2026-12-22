@@ -1,0 +1,1 @@
+{"id":"io.queenbee.info","name":"设备信息（只读）","version":"1.0.0","engine":"javascript","sdkMajor":1,"entry":"main.js","parameters":"parameters.schema.json","permissions":["device.info"],"targets":["io.navax.fixture"],"multiInstance":true}

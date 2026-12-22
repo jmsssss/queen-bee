@@ -1,0 +1,8 @@
+doctor exit=3
+devices exit=0
+Desktop exit=0
+Offline standalone Worker (no phone), exit=0
+READY
+{"state":{"phase":"read"},"effects":[{"id":"read","op":"ui.read","target":"page"}],"status":"running"}
+
+Agent shutdown: no listener on 127.0.0.1:4723

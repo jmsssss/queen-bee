@@ -1,0 +1,11 @@
+{
+  "parameters": {"maxPages":4},
+  "events":[
+    {"type":"start"},
+    {"type":"result","effectId":"read","ok":true,"value":2},
+    {"type":"result","effectId":"tap","ok":true},
+    {"type":"result","effectId":"verify","ok":true,"value":3}
+  ],
+  "expectedOperations":["ui.read","ui.tap","ui.wait"],
+  "expectedStatus":"completed"
+}

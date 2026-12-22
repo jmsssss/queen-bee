@@ -1,0 +1,2 @@
+Unhandled exception. System.InvalidOperationException: Avalonia.Native was not able to start the RenderTimer. Native error code is: -6661
+   at Avalonia.Native.AvaloniaNativeRenderTimer.EnsureRegistered()

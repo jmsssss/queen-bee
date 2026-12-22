@@ -1,0 +1,46 @@
+<workspace>/tests/QueenBee.Tests/bin/Release/net10.0/QueenBee.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.16]   Discovering: QueenBee.Tests
+[xUnit.net 00:00:00.22]   Discovered:  QueenBee.Tests
+[xUnit.net 00:00:00.27]   Starting:    QueenBee.Tests
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "return {state:{},effects:Array(9).fill({}),status:"···) [951 ms]
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "return {state:'x'.repeat(66000),effects:[],status:"···) [562 ms]
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "return System.IO.File.ReadAllText('x')") [528 ms]
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "while(true){}") [553 ms]
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "return new Array(9000000).fill(100)") [539 ms]
+  已通过 QueenBee.Tests.Suite.WorkerRejects(body: "return eval('1+2')") [507 ms]
+  已通过 QueenBee.Tests.Suite.WindowsAndPortIsolation [8 ms]
+  已通过 QueenBee.Tests.Suite.HaltSurvivesRestart [25 ms]
+  已通过 QueenBee.Tests.Suite.Envelopes [195 ms]
+  已通过 QueenBee.Tests.Suite.ManifestAndParameters [21 ms]
+  已通过 QueenBee.Tests.Suite.LostReceiptIsUnknown(type: "error") [606 ms]
+  已通过 QueenBee.Tests.Suite.LostReceiptIsUnknown(type: "stop") [566 ms]
+  已通过 QueenBee.Tests.Suite.LostReceiptIsUnknown(type: "mismatch") [551 ms]
+  已通过 QueenBee.Tests.Suite.LostReceiptIsUnknown(type: "deviceLost") [557 ms]
+  已通过 QueenBee.Tests.Suite.InvalidPage [614 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedAlertBlocksTap [676 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "../oops") [1 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "modules/link.js") [< 1 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "MAIN.JS") [< 1 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "assets/x.dll") [< 1 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "assets/aux.png") [< 1 ms]
+  已通过 QueenBee.Tests.Suite.InvalidZip(path: "assets/bomb.txt") [< 1 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedStopOneInFlight [723 ms]
+  已通过 QueenBee.Tests.Suite.CrashDoesNotStopOtherWorker [1 s]
+  已通过 QueenBee.Tests.Suite.PersistenceAndRecovery [14 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedReplugAndReboot [3 ms]
+  已通过 QueenBee.Tests.Suite.MultipleVersionsArePinned [4 ms]
+  已通过 QueenBee.Tests.Suite.SignedRevokedAndTampered [8 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedDetachStopsWriterAndQuarantines [589 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedHaltAndStaleControl [613 ms]
+  已通过 QueenBee.Tests.Suite.SimulatedThreeDevicesTwoScripts [689 ms]
+[xUnit.net 00:00:13.26]   Finished:    QueenBee.Tests
+  已通过 QueenBee.Tests.Suite.SimulatedNoRetryOnLostReceipt [578 ms]
+  已通过 QueenBee.Tests.Suite.IndependentProcessesDuplicateEventsAndLimit [1 s]
+  已通过 QueenBee.Tests.Suite.SqlBaseline [4 ms]
+
+测试运行成功。
+测试总数: 34
+     通过数: 34
+总时间: 14.0022 秒

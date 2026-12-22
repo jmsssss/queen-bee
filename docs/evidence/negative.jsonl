@@ -1,0 +1,6 @@
+{"code":4,"message":"OFFLINE","data":null}
+{"code":4,"message":"OFFLINE","data":null}
+{"code":4,"message":"STALE_RUN","data":null}
+{"code":0,"message":"OK","data":{"halted":true,"pending":0}}
+{"code":0,"message":"OK","data":{"halted":false}}
+{"code":0,"message":"OK","data":[]}
