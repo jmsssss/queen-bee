@@ -4,7 +4,7 @@
 
 当前基线为 0.4.0。先阅读[项目规划书](../NavaX_Device_Automation_Codex.md)、[原始 Kit 说明](../NavaX_Device_Automation_Codex_Kit/README.md)、[开发进度](PROGRESS.md)、[验收矩阵](ACCEPTANCE.csv)和[兼容性表](COMPATIBILITY.csv)。原始 Kit 已按目录展开并与附件逐文件核对。开发使用根目录的 QueenBee.slnx、src、tests、contracts、samples 和 storage。保留 .nxscript 扩展名、nx 命令和样例脚本 ID。
 
-本机上轮记录为 macOS arm64，66 个 .NET 测试和 3 个 USB 辅助单元测试通过，真实 USB 在线 0 台。Windows x64 已交叉构建。CI 的 Windows 主机结果和真实 iPhone 会话需要分开记录。未做 Apple 发行签名，仓库不含证书、信任私钥、配对数据或已签名 WDA。
+本机上轮记录为 macOS arm64，66 个 .NET 测试和 3 个 USB 辅助单元测试通过，真实 USB 在线 0 台。[Windows x64 原生 CI](evidence/windows-ci.md) 已通过 66 项 .NET 测试、打包、桌面启动及退出检查。可登录 GitHub 下载 [Windows 原生开发包](https://github.com/jmsssss/queen-bee/actions/runs/51056766678/artifacts/17546351689)。请将外层压缩包和内部便携版 ZIP 分别解压。实机测试时 Mac 和 Windows 需分发同一个 .nxscript 文件，分别从目录打包会产生不同的整包摘要。未做 Apple 发行签名，仓库不含证书、信任私钥、配对数据或已签名 WDA。
 
 ## 从空目录开始
 

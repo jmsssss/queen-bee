@@ -125,3 +125,7 @@
 [首轮 Windows Server 2022 x64 运行](https://github.com/jmsssss/queen-bee/actions/runs/51056089001/job/157640166686) 完成编译，.NET 通过 62/66。取消回调可能同步执行结束逻辑，造成急停撤销数量或单机停止原因不正确。另有两项迁移测试在删除临时备份时遇到文件占用。
 
 本次修复在取消执行器前先记录队列撤销，遍历设备快照，并在数据库操作异常时仍尝试取消运行。迁移副本连接禁用 SQLite 连接池。保留测试断言，Mac 上四个相关用例已通过。最新 Windows 打包和窗口烟测以 [Actions](https://github.com/jmsssss/queen-bee/actions/workflows/desktop.yml) 对应提交的结果为准。CI 未连接 iPhone。此前本地开发包不含本修复，请从 main 构建。
+
+### Windows x64 原生 CI 复测通过
+
+修复提交 80d7b51 在 GitHub Windows Server 2022 上编译 0 警告、0 错误，66/66 .NET 测试通过。便携版、Inno Setup 开发安装器和桌面截图已经生成。Mac 从 GitHub 重新克隆后，锁定还原、Release 编译及 66 项测试也均通过。[原生检查、制品链接和跨平台脚本摘要差异](evidence/windows-ci.md)已记录。下一步在实际 Windows 主机上执行干净安装、卸载、Mac 关机条件下的 USB 和预装 WDA 验收。Windows 运行器未连接实机。

@@ -4,7 +4,7 @@
 
 Windows x64 与 Apple Silicon 共用 C#、.NET 10、Avalonia MVVM 桌面、Agent、脚本契约和驱动。开发版只允许操作自有测试应用 io.navax.fixture。无交易功能、远端代理或模拟设备入口。
 
-本轮在 macOS 15.7.3 arm64 构建并启动。Windows 仅交叉发布。当前 USB 在线 0 台，双端 P0/P1 真机验收均待完成。详见 [开发记录](docs/PROGRESS.md)、[验收表](docs/ACCEPTANCE.csv)、[兼容性表](docs/COMPATIBILITY.csv) 和 [真机手册](docs/HARDWARE.md)。
+已在 macOS 15.7.3 arm64 和 [Windows x64 CI](docs/evidence/windows-ci.md) 构建并启动，两个环境各通过 66 项 .NET 测试。当前 USB 在线 0 台，双端 P0/P1 真机验收均待完成。详见 [开发记录](docs/PROGRESS.md)、[验收表](docs/ACCEPTANCE.csv)、[兼容性表](docs/COMPATIBILITY.csv) 和 [真机手册](docs/HARDWARE.md)。
 
 ![macOS 测试模式，USB 列表为空](docs/evidence/r4/desktop.png)
 
@@ -13,7 +13,7 @@ Windows x64 与 Apple Silicon 共用 C#、.NET 10、Avalonia MVVM 桌面、Agent
 两包均包含 .NET、Node、Appium、XCUITest、RemoteXPC、两个脚本源码和四个离线场景，无需单独安装 SDK 或执行 npm ci。开发包尚未完成发行签名。请保留完整目录，放到当前用户可写位置供驱动生成缓存。真机还需要 Apple 驱动、配对、开发者模式、已签名安装的 WDA 和 Fixture，以及独立隧道。不要提升 GUI 或 Agent 的权限。
 
 - macOS 从 artifacts/0.4.0/QueenBee-osx-arm64-dev.dmg 复制 Queen Bee.app 到本地后打开，或使用下方工作区路径。
-- Windows 将 artifacts/0.4.0/QueenBee-win-x64-dev.zip 解压到较短的本地可写路径，双击 QueenBee.Desktop.exe。Windows 原生启动与装卸仍需实测。
+- Windows 将 artifacts/0.4.0/QueenBee-win-x64-dev.zip 解压到较短的本地可写路径，双击 QueenBee.Desktop.exe。也可下载 [Windows CI 开发包](https://github.com/jmsssss/queen-bee/actions/runs/51056766678/artifacts/17546351689)。用户主机安装、卸载与真机仍待验收。
 - 默认连接当前用户的 Agent。若未运行，桌面自动启动随包 Agent 与本机 Appium。默认新服务为 Observe 模式，只接收可信签名包。已有服务沿用其原模式，请查看环境诊断。退出时仅自动停止本窗口启动的服务。隐藏到托盘会保留任务。
 
 ### macOS 本地试用
