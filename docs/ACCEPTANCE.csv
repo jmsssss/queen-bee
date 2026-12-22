@@ -7,10 +7,10 @@ T05,同设备启动第二写入者，随后手动接管,旧写入被拒绝，移
 T06,缺失签名、包篡改、路径穿越、超大包、权限越界,未运行脚本且不污染已安装版本,未验证,部分：本机离线包校验通过,evidence/r4/tests.log | evidence/cli.jsonl,未覆盖所有恶意样本和双端权限,补超大载荷、Unicode 及平台回归
 T07,死循环、内存超额、Worker 崩溃,GUI 和其他设备继续响应，对应实例隔离,未验证,部分：真实进程隔离与 5 Worker 同时运行,evidence/r4/tests.log,未验证故障时 GUI 持续响应与系统资源硬限额,启动并行 UI 长测
 T08,横竖屏切换、缩放、字体改变、遮挡或旧帧,无错误点击，未验证的目标暂停,未验证,部分：模拟遮挡阻断,evidence/r4/tests.log,无屏幕与真机样本,旋转遮挡字体实测
-T09,重发、乱序、过期、断线、重启、回执迟到,去重有效，旧动作不重发，UNKNOWN 不自动恢复,未验证,部分：模拟断线、等待过期、重启取消、UNKNOWN 隔离,evidence/r4/tests.log | evidence/r3/commands.jsonl | evidence/r4/usb-tests.log,缺端到端消息时序与真实断线,隧道重启与故障注入
+T09,重发、乱序、过期、断线、重启、回执迟到,去重有效，旧动作不重发，UNKNOWN 不自动恢复,首轮原生 CI 发现回归，已修复，复测见 Actions，实机未验证,部分：模拟断线、等待过期、重启取消、UNKNOWN 隔离,evidence/r4/tests.log | evidence/r3/commands.jsonl | evidence/r4/usb-tests.log | PROGRESS.md,缺端到端消息时序与真实断线,隧道重启与故障注入
 T10,100 个仿真分项含 4 个未知,批次总数与明细相符，未知需核对，风险金额无漏计,未验证,未验证,,P4 批次与风险未实施,按 100 个仿真分项验收
 T11,远端急停、中心断网、解除停机,已确认停机的终端无新写入，未回应终端可见，恢复不补跑旧任务,未验证,未验证,evidence/r4/scheduler.json | evidence/r3/commands.jsonl | evidence/r4/tests.log,本机急停模拟 100 个上下文，远端停机无中心可测,P3 混合终端断线
-T12,导入新版本、灰度、回滚、迁移失败,旧版和配置快照可恢复，运行中实例不被静默替换,未验证,部分：版本并存、配置快照、v2 升级 v3 与失败回滚,evidence/r4/tests.log | evidence/r4/portable.json | evidence/r4/before.json | evidence/r4/after.json | evidence/r4/backup.json,真机灰度与脚本私有状态迁移未测,补脚本私有状态迁移及灰度回滚
+T12,导入新版本、灰度、回滚、迁移失败,旧版和配置快照可恢复，运行中实例不被静默替换,首轮原生 CI 发现回归，已修复，复测见 Actions，实机未验证,部分：版本并存、配置快照、v2 升级 v3 与失败回滚,evidence/r4/tests.log | evidence/r4/portable.json | evidence/r4/before.json | evidence/r4/after.json | evidence/r4/backup.json | PROGRESS.md,真机灰度与脚本私有状态迁移未测,补脚本私有状态迁移及灰度回滚
 T13,1、5、10、25 台真机及混合终端测试,列出真实设备数、序列样本、P50/P95/P99 和资源峰值,未验证,未验证,evidence/r4/devices.json,USB 真机 0 台,先 1 台，再 2 至 3 台
 T14,500 个模拟设备、24 与 72 小时测试,记录泄露趋势、会话数、队列与超时。与真实设备结果分表,未验证,部分：500 条模拟数据筛选与 100 个模拟调度上下文,evidence/r4/filter.json | evidence/r4/scheduler.json,未测 GUI 渲染、500 个运行实例和长稳,500 模拟记录与 24/72 小时
 T15,两端各自安装同一脚本、切换语言与显示比例,安装路径含中文及空格仍正常，表格虚拟滚动和快捷键可用,未验证,部分：中文参数文件、模板读写、原生及无显示器布局,evidence/r4/desktop.png | evidence/r4/desktop.log | evidence/r4/headless.png | evidence/r4/portable.json | evidence/r4/configuration.png,Windows 与语言 DPI 切换未测,两端切换语言和缩放

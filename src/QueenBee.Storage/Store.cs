@@ -28,7 +28,7 @@ public sealed partial class Store : IDisposable
         {
             if (path != ":memory:" && Convert.ToInt32(Scalar("SELECT COUNT(*) FROM sqlite_master WHERE type='table'")) > 0)
             {
-                using var copy = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path + $".v{version}." + Id() + ".bak" }.ToString());
+                using var copy = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path + $".v{version}." + Id() + ".bak", Pooling = false }.ToString());
                 copy.Open(); db.BackupDatabase(copy);
                 using var verify = copy.CreateCommand();
                 verify.CommandText = "PRAGMA quick_check";

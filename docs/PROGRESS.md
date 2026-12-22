@@ -119,3 +119,9 @@
 - 准备 0.4.0 源码、依赖锁文件、CI、原始规划书和展开后的完整 Kit，新增 [Windows 开发交接](WINDOWS.md)。保留空的 admin、api 和 terminal agent 目录位置。
 - Git 工作树排除构建制品、依赖缓存、SQLite 数据、证书和私钥。公开证据中的本机绝对路径和 Agent ID 已脱敏，原始文件在 Mac 本地保留。原始开发包哈希对应此前制品，不代表重新打包后哈希必须相同。
 - Windows 接手后优先记录原生构建与验收结果。Windows USB 独立真机、Mac 关机、WDA 会话和 100 台真机容量仍未验证。
+
+### Windows CI 首次原生回归
+
+[首轮 Windows Server 2022 x64 运行](https://github.com/jmsssss/queen-bee/actions/runs/51056089001/job/157640166686) 完成编译，.NET 通过 62/66。取消回调可能同步执行结束逻辑，造成急停撤销数量或单机停止原因不正确。另有两项迁移测试在删除临时备份时遇到文件占用。
+
+本次修复在取消执行器前先记录队列撤销，遍历设备快照，并在数据库操作异常时仍尝试取消运行。迁移副本连接禁用 SQLite 连接池。保留测试断言，Mac 上四个相关用例已通过。最新 Windows 打包和窗口烟测以 [Actions](https://github.com/jmsssss/queen-bee/actions/workflows/desktop.yml) 对应提交的结果为准。CI 未连接 iPhone。此前本地开发包不含本修复，请从 main 构建。

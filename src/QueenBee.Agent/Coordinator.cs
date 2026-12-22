@@ -48,14 +48,14 @@ public sealed partial class Coordinator(Store store, IDeviceDiscovery usb, IDevi
                     lock (gate)
                     {
                         store.Expire();
-                        foreach (var slot in active.Values)
+                        foreach (var slot in active.Values.ToArray())
                             if (!slot.Recovery && !snapshot.Rows.Any(slot.Phone.SameConnection)) slot.Cancel.Cancel();
                     }
                 }
             }
             catch when (!ct.IsCancellationRequested)
             {
-                lock (gate) foreach (var slot in active.Values) slot.Cancel.Cancel();
+                lock (gate) foreach (var slot in active.Values.ToArray()) slot.Cancel.Cancel();
                 await Task.Delay(4000, ct);
             }
         }
@@ -66,9 +66,10 @@ public sealed partial class Coordinator(Store store, IDeviceDiscovery usb, IDevi
         lock (gate)
         {
             closing = true; halted = true; stopGeneration++;
-            foreach (var s in active.Values) s.Cancel.Cancel();
-            store.CancelQueue(null, "SHUTDOWN");
-            tasks = active.Values.Select(s => s.Work).ToArray();
+            var slots = active.Values.ToArray();
+            tasks = slots.Select(s => s.Work).ToArray();
+            try { store.CancelQueue(null, "SHUTDOWN"); }
+            finally { foreach (var slot in slots) slot.Cancel.Cancel(); }
         }
         await Task.WhenAll(tasks);
     }
@@ -231,7 +232,13 @@ public sealed partial class Coordinator(Store store, IDeviceDiscovery usb, IDevi
                     lock (gate)
                     {
                         var slot = active.Values.SingleOrDefault(x => x.RunId == id && id.Length != 0) ?? throw new InvalidOperationException("STALE_RUN");
-                        if (args[0] == "stop") { slot.Cancel.Cancel(); store.CancelQueue(slot.Phone.Id, "DEVICE_STOP"); } else slot.Pause = args[0] == "pause";
+                        if (args[0] == "stop")
+                        {
+                            // Cancellation may inline Execute's finally and advance this device.
+                            try { store.CancelQueue(slot.Phone.Id, "DEVICE_STOP"); }
+                            finally { slot.Cancel.Cancel(); }
+                        }
+                        else slot.Pause = args[0] == "pause";
                         return Reply.Ok(new { requested = args[0], runId = id });
                     }
                 }
@@ -239,9 +246,14 @@ public sealed partial class Coordinator(Store store, IDeviceDiscovery usb, IDevi
                 lock (gate)
                 {
                     halted = true; stopGeneration++;
-                    foreach (var s in active.Values) s.Cancel.Cancel();
-                    store.Halted = true;
-                    var withdrawn = store.CancelQueue(null, "HALTED");
+                    var slots = active.Values.ToArray();
+                    int withdrawn;
+                    try
+                    {
+                        store.Halted = true;
+                        withdrawn = store.CancelQueue(null, "HALTED");
+                    }
+                    finally { foreach (var slot in slots) slot.Cancel.Cancel(); }
                     return Reply.Ok(new { halted, pending = active.Count, withdrawn, devices = active.Keys.ToArray() });
                 }
             case "reset": lock (gate) { if (closing || active.Count != 0) throw new InvalidOperationException("BUSY"); store.Halted = false; halted = false; return Reply.Ok(new { halted }); }
